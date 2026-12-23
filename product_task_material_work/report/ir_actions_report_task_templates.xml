@@ -9,11 +9,12 @@
                         <div style="display:none;"/>
                     </t>
                     <div class="page" style="font-size: 10px !important;">
+                        <t t-set="task_order" t-value="o.sale_order_id or o.sale_line_id.order_id"/>
 
                         <table class="table table-sm o_main_table table-borderless">
                             <tbody>
                                 <tr>
-                                    <td colspan="6" style="background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;">PARTE DE TRABAJO <span t-field="o.code" /></td>                                
+                                    <td colspan="6" style="background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;">PARTE DE TRABAJO <span t-field="o.code" /><t t-if="task_order.client_order_ref"> - Referencia del cliente: <span t-field="task_order.client_order_ref"/></t></td>                                
                                 </tr>
                                 <tr>
                                     <td style="font-weight:bold;border:0;">Asunto</td>
@@ -35,6 +36,10 @@
                                     <td style="font-weight:normal;border:0px;"><span t-field="o.allocated_hours" /></td>
                                     <td style="font-weight:bold;border:0;">Revisor</td>
                                     <td style="font-weight:normal;border:0px;"><span t-field="o.project_id.user_id" /></td>
+                                </tr>
+                                <tr t-if="o.contact_person">
+                                    <td style="font-weight:bold;">Persona de contacto:</td>
+                                    <td colspan="3" style="font-weight:normal;"><span t-field="o.contact_person"/></td>
                                 </tr>
                                 <tr>
                                     <td style="font-weight:normal;border:0;">
