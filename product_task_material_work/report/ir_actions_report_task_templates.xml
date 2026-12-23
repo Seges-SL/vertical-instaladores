@@ -10,102 +10,70 @@
                     </t>
                     <div class="page" style="font-size: 10px !important;">
                         <t t-set="task_order" t-value="o.sale_order_id or o.sale_line_id.order_id"/>
-
-                        <table class="table table-sm o_main_table table-borderless">
+                        <t t-set="work_partner" t-value="o.sale_order_id.partner_shipping_id if o.sale_order_id else o.partner_id"/>
+                        <t t-set="st_band" t-value="'background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;padding:4px 6px;line-height:1.2;vertical-align:middle;'"/>
+                        <t t-set="st_label" t-value="'font-weight:bold;border:0;padding:2px 6px;line-height:1.2;vertical-align:top;'"/>
+                        <t t-set="st_value" t-value="'font-weight:normal;border:0;padding:2px 6px;line-height:1.2;vertical-align:top;'"/>
+                        <table class="table table-sm o_main_table table-borderless" style="width:100%;table-layout:fixed;margin-bottom:8px;">
+                            <colgroup><col style="width:17%;"/><col style="width:43%;"/><col style="width:16%;"/><col style="width:24%;"/></colgroup>
                             <tbody>
                                 <tr>
-                                    <td colspan="6" style="background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;">PARTE DE TRABAJO <span t-field="o.code" /><t t-if="task_order.client_order_ref"> - Referencia del cliente: <span t-field="task_order.client_order_ref"/></t></td>                                
+                                    <td colspan="2" t-att-style="st_band"><t t-if="task_order.client_order_ref">Referencia del cliente: <t t-out="task_order.client_order_ref"/></t></td>
+                                    <td colspan="2" t-att-style="st_band + 'text-align:right;'">PARTE DE TRABAJO <t t-out="o.code"/></td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight:bold;border:0;">Asunto</td>
-                                    <td colspan="5" style="font-weight:normal;border:0px;">
-                                    <span t-field="o.name" /></td>
+                                    <td t-att-style="st_label">Asunto</td>
+                                    <td colspan="3" t-att-style="st_value"><t t-out="o.name"/></td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight:bold;border:0;">Fecha </td>
-                                    <td style="font-weight:normal;border: 0px;width: 125px;"><span t-field="o.date_task" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></td>
-                                    <td style="font-weight:bold;border:0;">Asignado</td>
-                                    <td style="font-weight:normal;border: 0px;"><div t-foreach="o.user_ids" t-as="user" t-esc="user.name"/></td>
-                                    <td style="font-weight:bold;border:0;">Fecha Límite</td>
-                                    <td style="font-weight:normal;border:0px;"><span t-field="o.date_deadline" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></td>
+                                    <td t-att-style="st_label">Obra</td>
+                                    <td t-att-style="st_value"><t t-out="o.project_id.name"/></td>
+                                    <td t-att-style="st_label">Fecha</td>
+                                    <td t-att-style="st_value"><t t-out="o.date_task" t-options="{'widget': 'date'}"/></td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight:bold;border:0;">Obra</td>
-                                    <td style="font-weight:normal;border:0px;"><span t-field="o.project_id.name" /></td>
-                                    <td style="font-weight:bold;border:0;">Horas Estimadas</td>
-                                    <td style="font-weight:normal;border:0px;"><span t-field="o.allocated_hours" /></td>
-                                    <td style="font-weight:bold;border:0;">Revisor</td>
-                                    <td style="font-weight:normal;border:0px;"><span t-field="o.project_id.user_id" /></td>
+                                    <td t-att-style="st_label">Asignado</td>
+                                    <td t-att-style="st_value"><t t-out="', '.join(o.user_ids.mapped('name'))"/></td>
+                                    <td t-att-style="st_label">Fecha Límite</td>
+                                    <td t-att-style="st_value"><t t-out="o.date_deadline" t-options="{'widget': 'date'}"/></td>
+                                </tr>
+                                <tr>
+                                    <td t-att-style="st_label">Revisor</td>
+                                    <td t-att-style="st_value"><t t-out="o.project_id.user_id.name"/></td>
+                                    <td t-att-style="st_label">Horas Estimadas</td>
+                                    <td t-att-style="st_value"><t t-out="o.allocated_hours" t-options="{'widget': 'float', 'precision': 1}"/></td>
                                 </tr>
                                 <tr t-if="o.contact_person">
-                                    <td style="font-weight:bold;">Persona de contacto:</td>
-                                    <td colspan="3" style="font-weight:normal;"><span t-field="o.contact_person"/></td>
+                                    <td t-att-style="st_label">Persona de contacto:</td>
+                                    <td colspan="3" t-att-style="st_value"><t t-out="o.contact_person"/></td>
                                 </tr>
-                                <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
-                                </tr>                               
                             </tbody>
-                        </table>                             
-<!--===================DATOS DEL CLIENTE=======================-->                             
-                        <table class="table table-sm o_main_table table-borderless">
-                            <tbody t-if="not o.sale_order_id">
+                        </table>
+<!--===================DATOS DEL CLIENTE=======================-->
+                        <table class="table table-sm o_main_table table-borderless" style="width:100%;table-layout:fixed;margin-bottom:8px;">
+                            <colgroup><col style="width:17%;"/><col style="width:43%;"/><col style="width:16%;"/><col style="width:24%;"/></colgroup>
+                            <tbody>
                                 <tr>
-                                    <td colspan="4" style="background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;">CLIENTE</td>
+                                    <td colspan="4" t-att-style="st_band">CLIENTE</td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight:bold;">Sr/a.</td>
-                                    <td colspan="3" style="font-weight:normal;"><span t-field="o.partner_id"/></td>
+                                    <td t-att-style="st_label">Sr/a.</td>
+                                    <td t-att-style="st_value"><t t-out="work_partner.display_name"/></td>
+                                    <td t-att-style="st_label">Telf:</td>
+                                    <td t-att-style="st_value"><t t-out="' / '.join([p for p in (work_partner.phone, work_partner.mobile) if p])"/></td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight:bold;">Dirección:</td>
-                                    <td colspan="3" style="font-weight:normal;"><span t-field="o.partner_id.street"/><t t-if="o.partner_id.street2">, </t><span t-field="o.partner_id.street2"/></td>
+                                    <td t-att-style="st_label">Dirección:</td>
+                                    <td t-att-style="st_value"><t t-out="', '.join([s for s in (work_partner.street, work_partner.street2) if s])"/></td>
+                                    <td t-att-style="st_label">E-Mail:</td>
+                                    <td t-att-style="st_value + 'word-wrap:break-word;'"><t t-out="work_partner.email"/></td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight:bold;width: 150px;">Población / Zona:</td>
-                                    <td style="font-weight:normal;"><span t-field="o.partner_id.city"/></td>
-                                    <td style="font-weight:bold;">Provincia:</td>
-                                    <td style="font-weight:normal;min-width:50px;"><span t-field="o.partner_id.state_id"/></td>
+                                    <td t-att-style="st_label">Población / Zona:</td>
+                                    <td t-att-style="st_value"><t t-out="work_partner.city"/></td>
+                                    <td t-att-style="st_label">Provincia:</td>
+                                    <td t-att-style="st_value"><t t-out="work_partner.state_id.display_name"/></td>
                                 </tr>
-                                <tr>
-                                    <td style="font-weight:bold;">Telf:</td>
-                                    <td style="font-weight:normal;"><span t-field="o.partner_id.phone"/><span t-if="o.partner_id.phone and o.partner_id.mobile"> / </span><span t-field="o.partner_id.mobile"/></td>
-                                    <td style="font-weight:bold;">E-Mail:</td>
-                                    <td style="font-weight:normal;min-width:50px;"><span t-field="o.partner_id.email"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
-                                </tr>  
-                            </tbody>
-                            <tbody t-if="o.sale_order_id">
-                                <tr>
-                                    <td colspan="4" style="background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;">CLIENTE</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:bold;">Sr/a.</td>
-                                    <td colspan="3" style="font-weight:normal;"><span t-field="o.sale_order_id.partner_shipping_id"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:bold;">Dirección:</td>
-                                    <td colspan="3" style="font-weight:normal;"><span t-field="o.sale_order_id.partner_shipping_id.street"/><t t-if="o.sale_order_id.partner_shipping_id.street2">, </t><span t-field="o.sale_order_id.partner_shipping_id.street2"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:bold;width: 150px;">Población / Zona:</td>
-                                    <td style="font-weight:normal;"><span t-field="o.sale_order_id.partner_shipping_id.city"/></td>
-                                    <td style="font-weight:bold;">Provincia:</td>
-                                    <td style="font-weight:normal;min-width:50px;"><span t-field="o.sale_order_id.partner_shipping_id.state_id"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:bold;">Telf:</td>
-                                    <td style="font-weight:normal;"><span t-field="o.sale_order_id.partner_shipping_id.phone"/><span t-if="o.sale_order_id.partner_shipping_id.phone and o.sale_order_id.partner_shipping_id.mobile"> / </span><span t-field="o.sale_order_id.partner_shipping_id.mobile"/></td>
-                                    <td style="font-weight:bold;">E-Mail:</td>
-                                    <td style="font-weight:normal;min-width:50px;"><span t-field="o.sale_order_id.partner_shipping_id.email"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
-                                </tr>  
                             </tbody>
                         </table>
 <!--===================TRABAJOS A REALIZAR=========================--> 
