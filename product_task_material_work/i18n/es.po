@@ -85,3 +85,15 @@ msgid ""
 "sale order line "
 msgstr ""
 "No puede crear/modificar una tarea relacionada con una línea de pedido facturada, bloqueada o cancelada"
+
+# Traducción propia de un término de sale. No se exporta con este módulo: conservar si se regenera el archivo.
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.report_saleorder_document
+msgid "<strong>Shipping Address:</strong>"
+msgstr "<strong>Dirección del servicio:</strong>"
+
+# Traducción propia de un término de sale. No se exporta con este módulo: conservar si se regenera el archivo.
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.report_saleorder_document
+msgid "Invoicing and Shipping Address:"
+msgstr "Dirección de facturación y del servicio:"
