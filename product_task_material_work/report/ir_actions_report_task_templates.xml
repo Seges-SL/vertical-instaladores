@@ -16,37 +16,25 @@
                                     <td colspan="6" style="background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;">PARTE DE TRABAJO <span t-field="o.code" /></td>                                
                                 </tr>
                                 <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
-                                </tr>
-                                <tr>
                                     <td style="font-weight:bold;border:0;">Asunto</td>
-                                    <td colspan="5" style="font-weight:normal;border:1px solid #238AA9;">
+                                    <td colspan="5" style="font-weight:normal;border:0px;">
                                     <span t-field="o.name" /></td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
-                                </tr>
-                                <tr>
                                     <td style="font-weight:bold;border:0;">Fecha </td>
-                                    <td style="font-weight:normal;border: 1px solid #238AA9;width: 125px;"><span t-field="o.date_task" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></td>
+                                    <td style="font-weight:normal;border: 0px;width: 125px;"><span t-field="o.date_task" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></td>
                                     <td style="font-weight:bold;border:0;">Asignado</td>
-                                    <td style="font-weight:normal;border:1px solid #238AA9;"><div t-foreach="o.user_ids" t-as="user" t-esc="user.name"/></td>
+                                    <td style="font-weight:normal;border: 0px;"><div t-foreach="o.user_ids" t-as="user" t-esc="user.name"/></td>
                                     <td style="font-weight:bold;border:0;">Fecha Límite</td>
-                                    <td style="font-weight:normal;border:1px solid #238AA9;"><span t-field="o.date_deadline" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
+                                    <td style="font-weight:normal;border:0px;"><span t-field="o.date_deadline" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></td>
                                 </tr>
                                 <tr>
                                     <td style="font-weight:bold;border:0;">Obra</td>
-                                    <td style="font-weight:normal;border:1px solid #238AA9;"><span t-field="o.project_id.name" /></td>
+                                    <td style="font-weight:normal;border:0px;"><span t-field="o.project_id.name" /></td>
                                     <td style="font-weight:bold;border:0;">Horas Estimadas</td>
-                                    <td style="font-weight:normal;border:1px solid #238AA9;"><span t-field="o.allocated_hours" /></td>
+                                    <td style="font-weight:normal;border:0px;"><span t-field="o.allocated_hours" /></td>
                                     <td style="font-weight:bold;border:0;">Revisor</td>
-                                    <td style="font-weight:normal;border:1px solid #238AA9;"><span t-field="o.project_id.user_id" /></td>
+                                    <td style="font-weight:normal;border:0px;"><span t-field="o.project_id.user_id" /></td>
                                 </tr>
                                 <tr>
                                     <td style="font-weight:normal;border:0;">
@@ -59,10 +47,6 @@
                             <tbody t-if="not o.sale_order_id">
                                 <tr>
                                     <td colspan="4" style="background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;">CLIENTE</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
                                 </tr>
                                 <tr>
                                     <td style="font-weight:bold;">Sr/a.</td>
@@ -84,14 +68,14 @@
                                     <td style="font-weight:bold;">E-Mail:</td>
                                     <td style="font-weight:normal;min-width:50px;"><span t-field="o.partner_id.email"/></td>
                                 </tr>
+                                <tr>
+                                    <td style="font-weight:normal;border:0;">
+                                    </td>
+                                </tr>  
                             </tbody>
                             <tbody t-if="o.sale_order_id">
                                 <tr>
                                     <td colspan="4" style="background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;">CLIENTE</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
                                 </tr>
                                 <tr>
                                     <td style="font-weight:bold;">Sr/a.</td>
@@ -113,6 +97,10 @@
                                     <td style="font-weight:bold;">E-Mail:</td>
                                     <td style="font-weight:normal;min-width:50px;"><span t-field="o.sale_order_id.partner_shipping_id.email"/></td>
                                 </tr>
+                                <tr>
+                                    <td style="font-weight:normal;border:0;">
+                                    </td>
+                                </tr>  
                             </tbody>
                         </table>
 <!--===================TRABAJOS A REALIZAR=========================--> 
@@ -124,6 +112,10 @@
                                 <tr>
                                     <td style="font-weight:normal;border:1px solid #238AA9;"><span t-field="o.work_to_do"/></td>
                                 </tr>
+                                <tr>
+                                    <td style="font-weight:normal;border:0;">
+                                    </td>
+                                </tr> 
                             </tbody>
                         </table>
 <!--====================TRABAJOS REALIZADO======================--> 
@@ -141,6 +133,10 @@
                                     <td style="font-weight:normal;border:1px solid #238AA9;"><span t-field="w.date" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></td>
                                     <td style="font-weight:normal;border:1px solid #238AA9;"><span t-field="w.employee_id"/></td>
                                 </tr>
+                                <tr>
+                                    <td style="font-weight:normal;border:0;">
+                                    </td>
+                                </tr> 
                             </tbody>
                         </table>
 <!--===================MATERIALES EMPLEADOS=======================--> 
