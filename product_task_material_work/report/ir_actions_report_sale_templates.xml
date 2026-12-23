@@ -45,15 +45,20 @@
                     <strong>Nº cliente:</strong>
                     <p class="m-0" t-field="doc.ref"/>
                 </div>
-                <div t-if="doc.client_order_ref" class="col-auto col-3 mw-100 mb-2">
-                    <strong>Ref. del cliente:</strong>
-                    <p class="m-0" t-field="doc.client_order_ref"/>
-                </div>
                 <div t-if="doc.validity_date and doc.state in ['draft', 'sent']"
                     class="col-auto col-3 mw-100 mb-2"
                     name="expiration_date">
                     <strong>Fecha de caducidad:</strong><br/>
                     <span class="m-0" t-field="doc.validity_date">2023-12-31</span>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@id='informations']" position="after">
+            <div class="row mt-4 mb-2" id="informations02">
+                <div t-if="doc.client_order_ref" class="col-12 mw-100 mb-2 d-flex align-items-baseline">
+                    <strong class="me-2">Ref. del cliente:</strong>
+                    <span class="m-0" t-field="doc.client_order_ref"/>
                 </div>
             </div>
         </xpath>
