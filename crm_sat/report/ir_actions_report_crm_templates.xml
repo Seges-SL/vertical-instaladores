@@ -6,96 +6,56 @@
                 <t t-call="web.external_layout">
                     <div class="page" style="font-size: 10px !important;">
 
-                        <table class="table table-sm o_main_table table-borderless">
+                        <t t-set="lead_partner" t-value="o.partner_shipping_id or o.partner_id"/>
+                        <t t-set="st_band" t-value="'background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;padding:4px 6px;line-height:1.2;vertical-align:middle;'"/>
+                        <t t-set="st_label" t-value="'font-weight:bold;border:0;padding:2px 6px;line-height:1.2;vertical-align:top;'"/>
+                        <t t-set="st_value" t-value="'font-weight:normal;border:0;padding:2px 6px;line-height:1.2;vertical-align:top;'"/>
+                        <table class="table table-sm o_main_table table-borderless" style="width:100%;table-layout:fixed;margin-bottom:8px;">
+                            <colgroup><col style="width:17%;"/><col style="width:43%;"/><col style="width:16%;"/><col style="width:24%;"/></colgroup>
                             <tbody>
                                 <tr>
-                                    <td colspan="6" style="background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;">PARTE DE MEDICIÓN <span style="float:right;">Nº AVISO <span t-field="o.sequence_code"/></span></td>                            
+                                    <td colspan="2" t-att-style="st_band">PARTE DE MEDICIÓN</td>
+                                    <td colspan="2" t-att-style="st_band + 'text-align:right;'">Nº AVISO <t t-out="o.sequence_code"/></td>
+                                </tr>
+                                <tr><td colspan="4" style="border:0;padding:0;height:4px;line-height:4px;"/></tr>
+                                <tr>
+                                    <td t-att-style="st_label + 'vertical-align:bottom;'">Presupuesto</td>
+                                    <td style="border:0;border-bottom:1px solid #999999;padding:2px 6px;height:24px;"/>
+                                    <td t-att-style="st_label + 'vertical-align:bottom;'">Fecha</td>
+                                    <td t-att-style="st_value + 'vertical-align:bottom;'"><t t-out="o.date_creation" t-options="{'widget': 'date'}"/></td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
+                                    <td t-att-style="st_label">Téc. Medición</td>
+                                    <td t-att-style="st_value"><t t-out="o.worker_one.display_name"/></td>
+                                    <td t-att-style="st_label">Comercial</td>
+                                    <td t-att-style="st_value"><t t-out="o.user_id.name"/></td>
                                 </tr>
-                                <tr>
-                                    <td colspan="1" style="font-weight:bold;border:0;">Presupuesto</td>
-                                    <td colspan="3" style="font-weight:normal;border:1px solid #238AA9;width: 275px;"/>
-                                    <td colspan="1" style="font-weight:bold;border:0;">Fecha </td>
-                                    <td colspan="1" style="font-weight:normal;border: 1px solid #238AA9;width: 125px;"><span t-field="o.date_creation" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></td>
-                                    <!--<td style="font-weight:bold;border:0;">Hora </td>
-                                    <td style="font-weight:normal;border: 1px solid #238AA9;width: 125px;"><span t-esc="datetime.datetime.strftime(o.date_begin, '%H:%M:%S')"/></td>-->
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td colspan="1" style="font-weight:bold;border:0;">Téc. Medición</td>
-                                    <td colspan="2" style="font-weight:normal;border: 1px solid #238AA9;"><span t-field="o.worker_one"/></td>
-                                    <td colspan="1" style="font-weight:bold;border:0;">Comercial</td>
-                                    <td colspan="3" style="font-weight:normal;border:1px solid #238AA9;"><span t-field="o.user_id"/></td></tr>
-                                <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
-                                </tr>                               
                             </tbody>
-                        </table>                             
-<!--===================DATOS DEL CLIENTE=======================-->                             
-                        <table class="table table-sm o_main_table table-borderless" id="customer_info">
-                            <tbody t-if="not o.partner_shipping_id">
+                        </table>
+<!--===================DATOS DEL CLIENTE=======================-->
+                        <table class="table table-sm o_main_table table-borderless" id="customer_info" style="width:100%;table-layout:fixed;margin-bottom:8px;">
+                            <colgroup><col style="width:17%;"/><col style="width:43%;"/><col style="width:16%;"/><col style="width:24%;"/></colgroup>
+                            <tbody>
                                 <tr>
-                                    <td colspan="4" style="background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;">CLIENTE</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
+                                    <td colspan="4" t-att-style="st_band">CLIENTE</td>
                                 </tr>
                                 <tr id="contact_person">
-                                    <td style="font-weight:bold;">Nombre:</td>
-                                    <td colspan="3" style="font-weight:normal;"><span t-field="o.partner_id"/></td>
+                                    <td t-att-style="st_label">Nombre:</td>
+                                    <td t-att-style="st_value"><t t-out="o.partner_shipping_id.name if o.partner_shipping_id else o.partner_id.display_name"/></td>
+                                    <td t-att-style="st_label">Telf:</td>
+                                    <td t-att-style="st_value"><t t-out="' / '.join([p for p in (lead_partner.mobile, lead_partner.phone) if p])"/></td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight:bold;">Dirección:</td>
-                                    <td colspan="3" style="font-weight:normal;"><span t-field="o.partner_id.street"/><t t-if="o.partner_id.street2">, </t><span t-field="o.partner_id.street2"/></td>
+                                    <td t-att-style="st_label">Dirección:</td>
+                                    <td t-att-style="st_value"><t t-out="', '.join([s for s in (lead_partner.street, lead_partner.street2) if s])"/></td>
+                                    <td t-att-style="st_label">E-Mail:</td>
+                                    <td t-att-style="st_value + 'word-wrap:break-word;'"><t t-out="lead_partner.email"/></td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight:bold;width: 150px;">Población / Zona:</td>
-                                    <td style="font-weight:normal;"><span t-field="o.partner_id.city"/></td>
-                                    <td style="font-weight:bold;">Provincia:</td>
-                                    <td style="font-weight:normal;min-width:50px;"><span t-field="o.partner_id.state_id"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:bold;">Telf:</td>
-                                    <td style="font-weight:normal;"><span t-field="o.partner_id.mobile"/><span t-if="o.partner_id.phone and o.partner_id.mobile"> / </span><span t-field="o.partner_id.phone"/></td>
-                                    <td style="font-weight:bold;">E-Mail:</td>
-                                    <td style="font-weight:normal;min-width:50px;"><span t-field="o.partner_id.email"/></td>
-                                </tr>
-                            </tbody>
-                            <tbody t-if="o.partner_shipping_id">
-                                <tr>
-                                    <td colspan="4" style="background-color:#238AA9;color:#ffffff;font-weight:bold;border:0;">CLIENTE</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:normal;border:0;">
-                                    </td>
-                                </tr>
-                                <tr id="shipping_contact_person">
-                                    <td style="font-weight:bold;">Nombre:</td>
-                                    <td colspan="3" style="font-weight:normal;"><span t-field="o.partner_shipping_id.name"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:bold;">Dirección:</td>
-                                    <td colspan="3" style="font-weight:normal;"><span t-field="o.partner_shipping_id.street"/><t t-if="o.partner_shipping_id.street2">, </t><span t-field="o.partner_shipping_id.street2"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:bold;width: 150px;">Población / Zona:</td>
-                                    <td style="font-weight:normal;"><span t-field="o.partner_shipping_id.city"/></td>
-                                    <td style="font-weight:bold;">Provincia:</td>
-                                    <td style="font-weight:normal;min-width:50px;"><span t-field="o.partner_shipping_id.state_id"/></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:bold;">Telf:</td>
-                                    <td style="font-weight:normal;"><span t-field="o.partner_shipping_id.mobile"/><span t-if="o.partner_shipping_id.phone and o.partner_shipping_id.mobile"> / </span><span t-field="o.partner_shipping_id.phone"/></td>
-                                    <td style="font-weight:bold;">E-Mail:</td>
-                                    <td style="font-weight:normal;min-width:50px;"><span t-field="o.partner_shipping_id.email"/></td>
+                                    <td t-att-style="st_label">Población / Zona:</td>
+                                    <td t-att-style="st_value"><t t-out="lead_partner.city"/></td>
+                                    <td t-att-style="st_label">Provincia:</td>
+                                    <td t-att-style="st_value"><t t-out="lead_partner.state_id.display_name"/></td>
                                 </tr>
                             </tbody>
                         </table>
