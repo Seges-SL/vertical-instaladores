@@ -21,6 +21,10 @@
                     </group>
                 </page>
             </xpath>
+            <!-- tag_ids aparece también en el árbol de subtareas (child_ids): solo el principal -->
+            <xpath expr="//field[@name='tag_ids'][not(ancestor::field[@name='child_ids'])]" position="after">
+                <field name="contact_person"/>
+            </xpath>
             <xpath expr="//field[@name='analytic_account_id']" position="attributes">
                 <attribute name="groups">base.group_system</attribute>
             </xpath>

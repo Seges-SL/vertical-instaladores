@@ -10,6 +10,9 @@ class ProjectTask(models.Model):
     #Trabajo a realizar
     work_to_do = fields.Html(string='Trabajo a realizar')
 
+    # Persona de contacto (texto libre, opcional)
+    contact_person = fields.Char()
+
     #Opportunidad / Aviso
     oppor_id = fields.Many2one(comodel_name='crm.lead', string='Oportunidad / Aviso')
 

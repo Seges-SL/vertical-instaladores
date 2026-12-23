@@ -97,3 +97,8 @@ msgstr "<strong>Dirección del servicio:</strong>"
 #: model_terms:ir.ui.view,arch_db:sale.report_saleorder_document
 msgid "Invoicing and Shipping Address:"
 msgstr "Dirección de facturación y del servicio:"
+
+#. module: product_task_material_work
+#: model:ir.model.fields,field_description:product_task_material_work.field_project_task__contact_person
+msgid "Contact Person"
+msgstr "Persona de Contacto"
